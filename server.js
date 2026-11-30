@@ -176,7 +176,7 @@ app.post("/admin/orders/status", requireLogin, (req, res) => {
   res.redirect("/admin/orders");
 });
 
-app.use((req, res) => res.status(404).send("Not found"));
+app.use((req, res) => res.status(404).render("404", { title: "Page not found · Davana Cake Café" }));
 
 app.listen(PORT, () => {
   console.log(`Davana Café UI server running at http://localhost:${PORT}`);

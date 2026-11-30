@@ -1,5 +1,6 @@
 <%- include('partials/top', { title: title, pageHeading: 'Orders' }) %>
 
+  <div class="table-scroll">
   <table class="data-table">
     <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Fulfillment</th><th>Status</th></tr></thead>
     <tbody>
@@ -26,5 +27,6 @@
       <% }); %>
     </tbody>
   </table>
+  </div>
 
 <%- include('partials/bottom') %>

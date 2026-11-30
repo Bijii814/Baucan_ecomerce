@@ -9,10 +9,36 @@
     <div class="breadcrumb"><a href="/">Home</a> &nbsp; / &nbsp; The menu</div>
   </section>
 
-  <section class="section container">
-    <div class="product-grid">
+  <section class="section container" style="padding-top:0">
+    <div class="shop-tools">
+      <div class="filter-list" id="filterList">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <% var cats = []; products.forEach(function (p) { if (cats.indexOf(p.category) === -1) cats.push(p.category); }); %>
+        <% cats.forEach(function (c) { %>
+          <button type="button" class="filter-btn" data-filter="<%= c %>"><%= c %></button>
+        <% }); %>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="shop-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="shopSearch">Search the menu</label>
+          <input id="shopSearch" type="search" placeholder="Search treats…" />
+        </div>
+        <div class="shop-sort">
+          <label for="shopSort">Sort</label>
+          <select id="shopSort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-grid shop-grid" id="shopGrid" style="margin-top:26px">
       <% products.forEach(function (p) { %>
-        <article class="product-card card" data-product-card>
+        <article class="product-card card" data-product-card data-category="<%= p.category %>" data-name="<%= p.name.toLowerCase() %>" data-price="<%= p.price %>">
           <div class="product-media"><img src="/<%= p.image %>" alt="<%= p.name %>" /><span class="product-badge"><%= p.status %></span></div>
           <div class="product-info card-body">
             <div class="product-title-row"><h3 class="product-title"><%= p.name %></h3><span class="product-price"><%= peso(p.price) %></span></div>
@@ -32,7 +58,56 @@
         </article>
       <% }); %>
     </div>
+    <p class="no-results" id="noResults">No treats match that search — try something else.</p>
   </section>
 </main>
+
+<script>
+  (function () {
+    var grid = document.getElementById('shopGrid');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-product-card]'));
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('#filterList .filter-btn'));
+    var search = document.getElementById('shopSearch');
+    var sort = document.getElementById('shopSort');
+    var noResults = document.getElementById('noResults');
+    var activeFilter = 'all';
+
+    function apply() {
+      var term = (search.value || '').trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function (card) {
+        var matchFilter = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+        var matchTerm = !term || card.getAttribute('data-name').indexOf(term) !== -1;
+        var show = matchFilter && matchTerm;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      noResults.classList.toggle('is-visible', visible === 0);
+    }
+
+    function sortCards() {
+      var mode = sort.value;
+      var sorted = cards.slice().sort(function (a, b) {
+        var pa = Number(a.getAttribute('data-price')), pb = Number(b.getAttribute('data-price'));
+        if (mode === 'price-asc') return pa - pb;
+        if (mode === 'price-desc') return pb - pa;
+        if (mode === 'name') return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+        return 0;
+      });
+      sorted.forEach(function (c) { grid.appendChild(c); });
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        activeFilter = btn.getAttribute('data-filter');
+        apply();
+      });
+    });
+    search.addEventListener('input', apply);
+    sort.addEventListener('change', function () { sortCards(); apply(); });
+  })();
+</script>
 
 <%- include('partials/footer') %>

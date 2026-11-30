@@ -121,6 +121,8 @@
 .stat-card .stat-label { color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .stat-card .stat-value { font-family: "Fraunces", serif; font-size: 30px; margin-top: 6px; }
 .data-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; }
+.table-scroll .data-table { min-width: 640px; }
 .data-table th, .data-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .data-table th { background: #faf5ee; font-weight: 700; color: var(--muted); }
 .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--rose, #f5e7e2); color: var(--berry-dark); }

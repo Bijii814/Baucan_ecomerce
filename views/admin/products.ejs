@@ -18,6 +18,7 @@
     <button type="button" class="btn btn-sm btn-outline" id="p-cancel" style="display:none;background:transparent;color:var(--berry);border:1px solid var(--berry)">Cancel edit</button>
   </form>
 
+  <div class="table-scroll">
   <table class="data-table">
     <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
     <tbody>
@@ -39,6 +40,7 @@
       <% }); %>
     </tbody>
   </table>
+  </div>
 
   <script>
     var form = document.querySelector('.admin-form');
