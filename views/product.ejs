@@ -1,0 +1,38 @@
+<%- include('partials/head', { title: title }) %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="container page-intro">
+    <span class="eyebrow">Fresh from the oven</span>
+    <h1 class="page-title">The <em>menu.</em></h1>
+    <p>Small-batch cakes, loaves, and sweet treats. Pick your favorites and we’ll have them ready for you.</p>
+    <div class="breadcrumb"><a href="/">Home</a> &nbsp; / &nbsp; The menu</div>
+  </section>
+
+  <section class="section container">
+    <div class="product-grid">
+      <% products.forEach(function (p) { %>
+        <article class="product-card card" data-product-card>
+          <div class="product-media"><img src="/<%= p.image %>" alt="<%= p.name %>" /><span class="product-badge"><%= p.status %></span></div>
+          <div class="product-info card-body">
+            <div class="product-title-row"><h3 class="product-title"><%= p.name %></h3><span class="product-price"><%= peso(p.price) %></span></div>
+            <p class="product-desc"><%= p.description %></p>
+            <% if (p.status === 'Available') { %>
+              <form action="/cart/add" method="post">
+                <input type="hidden" name="id" value="<%= p.id %>" />
+                <input type="hidden" name="name" value="<%= p.name %>" />
+                <input type="hidden" name="price" value="<%= p.price %>" />
+                <input type="hidden" name="image" value="<%= p.image %>" />
+                <button class="add-button" type="submit">Add to basket <span>+</span></button>
+              </form>
+            <% } else { %>
+              <button class="add-button" type="button" disabled>Currently unavailable</button>
+            <% } %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

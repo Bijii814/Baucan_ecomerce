@@ -1,0 +1,26 @@
+<%- include('partials/top', { title: title, pageHeading: 'Dashboard' }) %>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Orders</div><div class="stat-value"><%= stats.orders %></div></div>
+    <div class="stat-card"><div class="stat-label">Products</div><div class="stat-value"><%= stats.products %></div></div>
+    <div class="stat-card"><div class="stat-label">Customers</div><div class="stat-value"><%= stats.customers %></div></div>
+    <div class="stat-card"><div class="stat-label">Revenue</div><div class="stat-value"><%= peso(stats.revenue) %></div></div>
+  </div>
+
+  <h2 style="font-family:'Fraunces',serif;margin-bottom:14px">Recent orders</h2>
+  <table class="data-table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      <% recentOrders.forEach(function (o) { %>
+        <tr>
+          <td>#<%= o.id %></td>
+          <td><%= o.customerName %></td>
+          <td><%= o.date %></td>
+          <td><%= peso(o.total) %></td>
+          <td><span class="badge"><%= o.status %></span></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,30 @@
+<%- include('partials/top', { title: title, pageHeading: 'Orders' }) %>
+
+  <table class="data-table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Fulfillment</th><th>Status</th></tr></thead>
+    <tbody>
+      <% orders.forEach(function (o) { %>
+        <tr>
+          <td>#<%= o.id %></td>
+          <td><%= o.customerName %><br /><small class="text-muted"><%= o.email %></small></td>
+          <td><%= o.date %></td>
+          <td><%= o.items.map(function (i) { return i.name + ' ×' + i.qty; }).join(', ') %></td>
+          <td><%= peso(o.total) %></td>
+          <td><%= o.fulfillment %></td>
+          <td>
+            <form action="/admin/orders/status" method="post" style="display:flex;gap:6px;align-items:center">
+              <input type="hidden" name="id" value="<%= o.id %>" />
+              <select name="status" style="height:34px;border:1px solid var(--input-border);border-radius:8px;padding:0 8px">
+                <% ['Pending','Preparing','Completed','Cancelled'].forEach(function (s) { %>
+                  <option <%= o.status === s ? 'selected' : '' %>><%= s %></option>
+                <% }); %>
+              </select>
+              <button type="submit" class="btn btn-sm">Save</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/CSS/admin.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="logo-mark">D</div>
+    <h1>Admin login</h1>
+    <p class="subtitle">Davana Cake Café</p>
+
+    <% if (error) { %>
+      <p class="error-msg show"><%= error %></p>
+    <% } %>
+
+    <form id="loginForm" action="/admin/login" method="post" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <a href="#" class="link" id="forgot">Forgot password?</a>
+  </main>
+
+  <script>
+    document.getElementById("forgot").addEventListener("click", function (e) {
+      e.preventDefault();
+      alert("Demo login:\nEmail: admin@davana.com\nPassword: admin123");
+    });
+  </script>
+</body>
+</html>

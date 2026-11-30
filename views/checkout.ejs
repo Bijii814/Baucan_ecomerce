@@ -1,0 +1,36 @@
+<%- include('partials/head', { title: title }) %>
+<%- include('partials/header') %>
+
+<main class="container section">
+  <section class="page-intro">
+    <span class="eyebrow">Almost there</span>
+    <h1 class="page-title">Checkout</h1>
+    <div class="breadcrumb"><a href="/cart">Basket</a> &nbsp; / &nbsp; Checkout</div>
+  </section>
+
+  <div class="checkout-layout">
+    <form class="contact-card" action="/checkout" method="post">
+      <h2>Your details</h2>
+      <div class="form-field"><label for="co-name">Full name *</label><input class="form-control" id="co-name" name="name" type="text" required /></div>
+      <div class="form-field"><label for="co-email">Email address *</label><input class="form-control" id="co-email" name="email" type="email" required /></div>
+      <div class="form-field full"><label for="co-fulfillment">Fulfillment</label>
+        <select class="form-select" id="co-fulfillment" name="fulfillment">
+          <option>Pickup</option>
+          <option>Delivery</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">Place order <span class="btn-arrow">↗</span></button>
+      <p class="note">This is a demo — no payment is taken.</p>
+    </form>
+
+    <aside class="contact-card">
+      <h2>Order summary</h2>
+      <% cart.forEach(function (i) { %>
+        <div class="summary-line"><span><%= i.name %> × <%= i.qty %></span><span><%= peso(i.price * i.qty) %></span></div>
+      <% }); %>
+      <div class="cart-summary"><span>Total</span><strong><%= peso(cartTotal) %></strong></div>
+    </aside>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
