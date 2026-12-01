@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Davana Cake Café</title>
+  <link rel="stylesheet" href="CSS/bootstrap.min.css" />
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <link rel="stylesheet" href="CSS/commerce.css" />
+  <script src="js/store.js" defer></script>
+  <script src="js/client.js" defer></script>
+</head>
+<body data-page="checkout">
+  <div class="announcement"><strong>Freshly baked, always.</strong> Small batches · Big cake energy</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container header-main">
+        <a class="brand navbar-brand" href="home.html" aria-label="Davana Cake Café home">
+          <img src="Images/LOGO.jpg" alt="Davana Cake Café logo" class="brand-logo"><span class="brand-copy"><span class="brand-name">Davana</span><span class="brand-caption">Cake café</span></span>
+        </a>
+        <div class="main-nav navbar-nav">
+          <a class="nav-link" href="home.html">Home</a>
+          <a class="nav-link" href="about.html">Our story</a>
+          <a class="nav-link" href="product.html">The menu</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+        <a class="cart-button" href="cart.html" aria-label="Open basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span>Basket</span><span class="cart-count" data-cart-count>0</span>
+        </a>
+        <a class="link" href="#" data-logout style="margin-left:14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="page-intro">
+      <span class="eyebrow">Almost there</span>
+      <h1 class="page-title">Checkout</h1>
+      <div class="breadcrumb"><a href="cart.html">Basket</a> &nbsp; / &nbsp; Checkout</div>
+    </section>
+
+    <div id="checkoutWrap" class="checkout-layout">
+      <form class="contact-card" id="checkoutForm">
+        <h2>Your details</h2>
+        <div class="form-field"><label for="co-name">Full name *</label><input class="form-control" id="co-name" name="name" type="text" required /></div>
+        <div class="form-field"><label for="co-email">Email address *</label><input class="form-control" id="co-email" name="email" type="email" required /></div>
+        <div class="form-field full"><label for="co-fulfillment">Fulfillment</label>
+          <select class="form-select" id="co-fulfillment" name="fulfillment"><option>Pickup</option><option>Delivery</option></select>
+        </div>
+        <button class="btn btn-primary" type="submit">Place order <span class="btn-arrow">↗</span></button>
+        <p class="note">This is a demo — no payment is taken.</p>
+      </form>
+      <aside class="contact-card">
+        <h2>Order summary</h2>
+        <div id="checkoutSummary"></div>
+      </aside>
+    </div>
+
+    <div id="orderSuccess" class="callout hidden" style="display:block;text-align:center">
+      <span class="eyebrow">Thank you</span>
+      <h1 class="page-title">Your order is <em>in.</em></h1>
+      <p>Order <strong id="orderId"></strong> · We’ll have it ready for you.</p>
+      <p class="note">This is a demo — no payment was taken.</p>
+      <a class="btn btn-primary" href="product.html">Back to the menu <span class="btn-arrow">↗</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="home.html"><img src="Images/LOGO.jpg" alt="Davana Cake Café logo" class="brand-logo"><span class="brand-copy"><span class="brand-name">Davana</span><span class="brand-caption">Cake café</span></span></a>
+          <p>Small-batch cakes and sweet things, made with care and a little extra love at Cafe Davana.</p>
+        </div>
+        <div class="footer-col"><h3>Explore</h3><a href="product.html">The menu</a><a href="about.html">Our story</a><a href="contact.html">Contact us</a></div>
+        <div class="footer-col"><h3>Say hello</h3><a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a><p>Pickup & local delivery<br />Add café address here</p></div>
+        <div class="footer-col"><h3>A little sweetness in your inbox</h3><p>New flavors, cake news, and the occasional frosting tip.</p><form class="newsletter-form" data-demo-form data-success="Thanks for joining our sweet little list!"><label class="sr-only" for="newsletter-checkout">Email address</label><input id="newsletter-checkout" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Subscribe">↗</button></form></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> Davana Cake Café</span><span>Made with butter, sugar & a lot of love</span></div>
+    </div>
+  </footer>
+</body>
+</html>

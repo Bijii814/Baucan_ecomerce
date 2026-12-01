@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client login · Davana Cake Café</title>
+  <link rel="stylesheet" href="CSS/Admin.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="logo-mark">D</div>
+    <h1>Client login</h1>
+    <p class="subtitle">Davana Cake Café</p>
+    <p id="error" class="error-msg hidden">Wrong email or password. Please try again.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <a href="index.html" class="link">← Back to role selection</a>
+    <p class="subtitle" style="margin-top:18px;margin-bottom:0;font-size:12px">Demo: client@davana.com / client123</p>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script>
+    if (Auth.isClient()) window.location.href = "home.html";
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("email").value.trim().toLowerCase();
+      var password = document.getElementById("password").value;
+      if (email === "client@davana.com" && password === "client123") {
+        Auth.login("client");
+        window.location.href = "home.html";
+      } else {
+        document.getElementById("error").classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

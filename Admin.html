@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Davana Cake Café</title>
+  <link rel="stylesheet" href="CSS/Admin.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-page">
+    <main class="login-card">
+      <div class="logo-mark">D</div>
+      <h1>Admin login</h1>
+      <p class="subtitle">Davana Cake Café</p>
+      <p id="loginError" class="error-msg hidden">Wrong email or password. Please try again.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+      <a href="#" class="link" id="forgot">Forgot password?</a>
+    </main>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="appView" class="admin-body hidden">
+    <aside class="admin-sidebar">
+      <div class="logo-mark">D</div>
+      <div class="brand-name">Davana admin</div>
+      <nav>
+        <a href="#" data-tab="dashboard" class="active">Dashboard</a>
+        <a href="#" data-tab="products">Products</a>
+        <a href="#" data-tab="orders">Orders</a>
+        <a href="home.html" target="_top">View storefront ↗</a>
+        <button type="button" id="logoutBtn">Log out</button>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-top">
+        <h1 id="pageHeading">Dashboard</h1>
+      </div>
+
+      <!-- Dashboard -->
+      <section id="tab-dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+        <h2 style="margin-bottom:14px">Recent orders</h2>
+        <div class="table-scroll"><table class="data-table" id="recentOrders"></table></div>
+      </section>
+
+      <!-- Products -->
+      <section id="tab-products" class="hidden">
+        <form class="admin-form" id="productForm">
+          <input type="hidden" name="id" id="p-id" value="" />
+          <div class="form-row">
+            <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" required /></div>
+            <div class="field"><label for="p-category">Category</label><input id="p-category" name="category" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="p-price">Price (₱)</label><input id="p-price" name="price" type="number" min="0" required /></div>
+            <div class="field"><label for="p-status">Status</label>
+              <select id="p-status" name="status"><option>Available</option><option>Sold out</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="p-image">Image path</label><input id="p-image" name="image" placeholder="Images/Card1.jpg" /></div>
+          <div class="field"><label for="p-desc">Description</label><input id="p-desc" name="description" /></div>
+          <button type="submit" class="btn btn-sm" id="p-submit">Add product</button>
+          <button type="button" class="btn btn-sm btn-outline hidden" id="p-cancel">Cancel edit</button>
+        </form>
+        <div class="table-scroll"><table class="data-table" id="productsTable"></table></div>
+      </section>
+
+      <!-- Orders -->
+      <section id="tab-orders" class="hidden">
+        <div class="table-scroll"><table class="data-table" id="ordersTable"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/Admin.js" defer></script>
+</body>
+</html>

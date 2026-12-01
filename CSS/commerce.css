@@ -1,4 +1,5 @@
 /* ===== Storefront cart & checkout (no .btn overrides) ===== */
+.hidden { display: none !important; }
 .cart-table { background: var(--white, #fff); border: 1px solid var(--line, #e8ddd4); border-radius: 20px; padding: 8px 24px; }
 .cart-row { display: grid; grid-template-columns: 64px 1fr auto auto auto; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line, #e8ddd4); }
 .cart-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
